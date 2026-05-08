@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FF6B9D">
+<title>👑 Hà Linh – Toán Thần Kỳ</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pk:#FF6B9D; --pk2:#FF9EC0; --pk3:#FFD6E8; --pk4:#FFF0F7;
+  --pu:#B97FE8; --pu2:#D4AAFF; --pu3:#EDD9FF; --pu4:#F8F0FF;
+  --ye:#FFCC44; --ye2:#FFE080; --ye3:#FFF3BF;
+  --gr:#34D399; --gr2:#A7F3D0; --gr3:#D1FAE5;
+  --rd:#FF6B6B; --bl:#74B9FF;
+  --bg:#FFF0F7; --card:#FFFFFF; --txt:#3D0030; --txt2:#9B4D8A;
+  --shad:0 6px 28px rgba(185,80,160,.18);
+  --rad:20px; --radlg:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  min-height:100vh; min-height:100dvh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ── BACKGROUND STARS ── */
+.bg-stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;opacity:.18;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.8)}50%{opacity:.35;transform:scale(1.2)}}
+
+/* ── PETALS ── */
+.petal{position:fixed;z-index:0;pointer-events:none;font-size:18px;animation:petalFall linear infinite;opacity:.55;user-select:none}
+@keyframes petalFall{
+  0%{transform:translateY(-60px) rotate(0deg) translateX(0);opacity:.6}
+  100%{transform:translateY(110vh) rotate(720deg) translateX(40px);opacity:0}
+}
+
+/* ── SPARKLE ON CLICK ── */
+.sparkle{position:fixed;pointer-events:none;z-index:9999;font-size:22px;animation:sparkleAnim .7s ease forwards}
+@keyframes sparkleAnim{
+  0%{opacity:1;transform:scale(0) translateY(0)}
+  60%{opacity:1;transform:scale(1.3) translateY(-30px)}
+  100%{opacity:0;transform:scale(.8) translateY(-55px)}
+}
+
+/* ── LAYOUT ── */
+.container{max-width:480px;margin:0 auto;padding:0 0 80px;position:relative;z-index:1}
+
+/* ── HERO HEADER ── */
+.hero{
+  background:linear-gradient(160deg,#FFB6D0 0%,#D9A0FF 50%,#A8D8FF 100%);
+  padding:22px 20px 28px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-radius:0 0 36px 36px;
+  box-shadow:0 8px 30px rgba(185,80,160,.22);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(255,255,255,.15)' stroke-width='1'/%3E%3C/svg%3E") center/60px;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.school-badge{
+  background:rgba(255,255,255,.35);backdrop-filter:blur(8px);
+  border-radius:50px;padding:5px 12px;
+  font-size:11px;font-weight:800;color:#fff;letter-spacing:.04em;
+  border:1px solid rgba(255,255,255,.4);
+}
+.session-score{
+  background:rgba(255,255,255,.35);backdrop-filter:blur(8px);
+  border-radius:50px;padding:5px 12px;
+  font-size:11px;font-weight:800;color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+  display:flex;align-items:center;gap:4px;
+}
+.avatar-wrap{position:relative;display:inline-block;margin-bottom:6px}
+.avatar{
+  width:82px;height:82px;border-radius:50%;
+  background:linear-gradient(135deg,#fff 0%,#FFE4EF 100%);
+  border:4px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 24px rgba(185,80,160,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;
+  animation:avatarPop .7s cubic-bezier(.34,1.56,.64,1) both;
+  position:relative;
+}
+@keyframes avatarPop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.avatar-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2.5px dashed rgba(255,255,255,.6);
+  animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.level-crown{
+  position:absolute;top:-8px;right:-4px;
+  background:linear-gradient(135deg,var(--ye),#FF9500);
+  border-radius:50px;padding:3px 9px;
+  font-size:11px;font-weight:900;color:#fff;
+  box-shadow:0 3px 10px rgba(255,150,0,.4);
+  border:2px solid rgba(255,255,255,.8);
+}
+.hero-name{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(22px,6vw,28px);
+  font-weight:900;color:#fff;
+  text-shadow:0 2px 12px rgba(140,0,100,.25);
+  line-height:1.1;margin-bottom:3px;
+}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.88);font-weight:700;margin-bottom:10px}
+.xp-bar-wrap{background:rgba(255,255,255,.3);border-radius:99px;height:8px;margin:0 20px;overflow:hidden}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,#fff,#FFE4EF);border-radius:99px;transition:width .8s cubic-bezier(.34,1.56,.64,1)}
+.xp-label{font-size:11px;color:rgba(255,255,255,.8);font-weight:700;margin-top:4px}
+
+/* ── DAILY GREETING ── */
+.greeting-card{
+  margin:16px 14px 0;
+  background:linear-gradient(135deg,var(--pu3),var(--pk3));
+  border-radius:18px;padding:13px 16px;
+  display:flex;align-items:center;gap:12px;
+  border:1.5px solid var(--pk3);
+  animation:slideUp .5s .1s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.greeting-card .g-icon{font-size:30px;flex-shrink:0}
+.greeting-card .g-text{font-size:13px;font-weight:700;color:var(--txt);line-height:1.45}
+.greeting-card .g-text span{color:var(--pk);font-weight:900}
+
+/* ── STATS ROW ── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin:14px 14px 0;
+  animation:slideUp .5s .15s cubic-bezier(.34,1.56,.64,1) both;
+}
+.stat-card{
+  background:var(--card);border-radius:16px;
+  padding:12px 8px;text-align:center;
+  box-shadow:0 4px 16px rgba(185,80,160,.1);
+  border:1.5px solid var(--pk3);
+}
+.stat-card .sc-icon{font-size:20px;display:block;margin-bottom:3px}
+.stat-card .sc-val{font-size:22px;font-weight:900;display:block;line-height:1}
+.stat-card .sc-lbl{font-size:10px;font-weight:700;color:var(--txt2);margin-top:2px;display:block}
+.stat-card.ok .sc-val{color:#10B981}
+.stat-card.bad .sc-val{color:var(--rd)}
+.stat-card.hi .sc-val{color:var(--pu)}
+
+/* ── BEST SCORE BANNER ── */
+.best-banner{
+  margin:10px 14px 0;
+  background:linear-gradient(135deg,var(--ye3),#FFF8D6);
+  border-radius:14px;padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+  border:1.5px solid var(--ye2);
+  animation:slideUp .5s .2s cubic-bezier(.34,1.56,.64,1) both;
+  font-size:13px;font-weight:700;color:#7A4F00;
+}
+.best-banner span{font-weight:900;color:#B35F00}
+
+/* ── SECTION HEADER ── */
+.sec-head{
+  padding:18px 14px 8px;
+  font-size:12px;font-weight:900;
+  color:var(--txt2);letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+  animation:slideUp .5s .25s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── TOPIC GRID ── */
+.topic-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;padding:0 14px;
+  animation:slideUp .5s .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+.topic-btn{
+  background:var(--card);border-radius:18px;
+  padding:16px 12px;
+  border:2px solid var(--pk3);
+  cursor:pointer;text-align:center;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 4px 16px rgba(185,80,160,.08);
+  position:relative;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.topic-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.4));border-radius:18px}
+.topic-btn:active{transform:scale(.95)}
+.topic-btn .tb-icon{font-size:30px;display:block;margin-bottom:6px}
+.topic-btn .tb-name{font-size:13px;font-weight:800;color:var(--txt);display:block;margin-bottom:2px}
+.topic-btn .tb-count{font-size:11px;font-weight:600;color:var(--txt2);display:block}
+.topic-btn.t0{background:linear-gradient(135deg,#FFE4EF,#FFD0E8);border-color:#FFB3CC}
+.topic-btn.t1{background:linear-gradient(135deg,#EDD9FF,#E0C8FF);border-color:#D4AAFF}
+.topic-btn.t2{background:linear-gradient(135deg,#D1FAE5,#C0F0DC);border-color:#6EE7B7}
+.topic-btn.t3{background:linear-gradient(135deg,#DBEAFE,#C8DFFF);border-color:#93C5FD}
+.topic-btn.t4{background:linear-gradient(135deg,#FEF3C7,#FDEAA0);border-color:#FCD34D}
+.topic-btn.t5{background:linear-gradient(135deg,#FFE4E6,#FFD0D2);border-color:#FCA5A5}
+.topic-btn.t-all{
+  grid-column:span 2;
+  background:linear-gradient(135deg,var(--pk),var(--pu));
+  border-color:transparent;
+  box-shadow:0 6px 22px rgba(185,80,160,.35);
+}
+.topic-btn.t-all .tb-name,.topic-btn.t-all .tb-count{color:rgba(255,255,255,.95)}
+.topic-btn.t-all .tb-icon{font-size:36px}
+
+/* ── QUIZ SCREEN ── */
+.quiz-screen{display:none;padding:0 14px;animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.quiz-topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 0 10px;
+}
+.back-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--pk3);
+  font-size:18px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 3px 10px rgba(185,80,160,.12);
+  flex-shrink:0;transition:transform .15s;
+}
+.back-btn:active{transform:scale(.92)}
+.quiz-progress-wrap{flex:1}
+.qp-label{font-size:12px;font-weight:700;color:var(--txt2);display:flex;justify-content:space-between;margin-bottom:5px}
+.qp-track{height:8px;background:var(--pk3);border-radius:99px;overflow:hidden}
+.qp-fill{height:100%;background:linear-gradient(90deg,var(--pk),var(--pu));border-radius:99px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.timer-pill{
+  background:var(--card);border:1.5px solid var(--pk3);
+  border-radius:50px;padding:6px 12px;
+  font-size:13px;font-weight:900;color:var(--txt2);
+  display:flex;align-items:center;gap:4px;
+  flex-shrink:0;
+  box-shadow:0 3px 10px rgba(185,80,160,.1);
+}
+.timer-pill.urgent{color:var(--rd);border-color:#FCA5A5;animation:timerPulse .5s ease infinite}
+@keyframes timerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+.q-card{
+  background:var(--card);border-radius:24px;
+  padding:18px 16px 16px;
+  border:1.5px solid var(--pk3);
+  box-shadow:var(--shad);
+  position:relative;overflow:hidden;
+  margin-bottom:12px;
+}
+.q-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--pk),var(--pu),var(--bl));
+}
+.q-cat{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--pu3);color:var(--pu);
+  font-size:11px;font-weight:900;letter-spacing:.04em;
+  padding:4px 11px;border-radius:50px;margin-bottom:12px;
+}
+.q-text{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(15px,4.2vw,18px);
+  font-weight:700;color:var(--txt);
+  line-height:1.55;
+}
+
+/* ── ANSWER CHOICES ── */
+.choices{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.choice{
+  width:100%;padding:14px 16px;
+  border-radius:16px;
+  background:var(--pk4);border:2px solid var(--pk3);
+  font-family:'Nunito',sans-serif;
+  font-size:clamp(14px,3.8vw,16px);font-weight:700;
+  color:var(--txt);text-align:left;
+  cursor:pointer;
+  transition:all .18s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;gap:11px;
+  -webkit-tap-highlight-color:transparent;
+  line-height:1.4;
+}
+.choice-letter{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,107,157,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;color:var(--pk);
+  flex-shrink:0;transition:all .18s;
+}
+.choice:active:not(:disabled){transform:scale(.97)}
+.choice:hover:not(:disabled),.choice:focus:not(:disabled){
+  background:linear-gradient(135deg,var(--pk3),var(--pu3));
+  border-color:var(--pk2);
+  transform:translateX(4px);
+  box-shadow:0 4px 16px rgba(185,80,160,.2);
+}
+.choice.correct{
+  background:linear-gradient(135deg,#ECFDF5,#D1FAE5);
+  border-color:#6EE7B7;color:#065F46;
+  animation:correctPop .4s cubic-bezier(.34,1.56,.64,1);
+}
+.choice.correct .choice-letter{background:#6EE7B7;color:#fff}
+@keyframes correctPop{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.choice.wrong{
+  background:linear-gradient(135deg,#FFF5F5,#FFE4E6);
+  border-color:#FCA5A5;color:#9F1239;
+}
+.choice.wrong .choice-letter{background:#FCA5A5;color:#fff}
+.choice.reveal{
+  background:linear-gradient(135deg,#ECFDF5,#D1FAE5);
+  border-color:#6EE7B7;color:#065F46;
+}
+.choice.reveal .choice-letter{background:#6EE7B7;color:#fff}
+
+/* ── FEEDBACK ── */
+.feedback{
+  border-radius:16px;padding:13px 16px;
+  font-size:14px;font-weight:700;line-height:1.5;
+  margin-bottom:11px;display:none;
+  align-items:flex-start;gap:10px;
+}
+.feedback.show{display:flex;animation:popUp .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popUp{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.feedback.ok{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border:1.5px solid #6EE7B7;color:#065F46}
+.feedback.bad{background:linear-gradient(135deg,#FFF5F5,#FFE4E6);border:1.5px solid #FCA5A5;color:#9F1239}
+.fb-em{font-size:26px;flex-shrink:0;line-height:1}
+
+/* ── HINT ── */
+.hint-box{
+  background:linear-gradient(135deg,var(--ye3),#FFF8D6);
+  border:1.5px solid var(--ye2);border-radius:14px;
+  padding:12px 14px;
+  font-size:13px;font-weight:600;color:#78350F;
+  margin-bottom:11px;display:none;
+  align-items:flex-start;gap:8px;line-height:1.6;
+}
+.hint-box.show{display:flex;animation:popUp .3s cubic-bezier(.34,1.56,.64,1)}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:9px;align-items:center}
+.btn{
+  font-family:'Nunito',sans-serif;
+  font-size:14px;font-weight:800;
+  padding:12px 20px;border-radius:50px;
+  border:2px solid var(--pk3);
+  background:var(--card);color:var(--txt2);
+  cursor:pointer;
+  transition:all .18s cubic-bezier(.34,1.56,.64,1);
+  display:inline-flex;align-items:center;gap:6px;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.95)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--pk),var(--pu));
+  color:#fff;border-color:transparent;
+  box-shadow:0 5px 20px rgba(185,80,160,.35);
+  flex:1;justify-content:center;
+}
+.btn-primary:active{opacity:.85}
+.btn-hint{flex-shrink:0}
+.btn-hint:disabled{opacity:.45;cursor:default}
+
+/* ── STREAK BANNER ── */
+.streak-banner{
+  background:linear-gradient(135deg,var(--ye3),#FDE68A);
+  border:1.5px solid var(--ye2);border-radius:14px;
+  padding:10px 14px;text-align:center;
+  font-size:13px;font-weight:800;color:#78350F;
+  margin-bottom:11px;display:none;
+  animation:popUp .4s cubic-bezier(.34,1.56,.64,1);
+}
+.streak-banner.show{display:block}
+
+/* ── LEVEL DOTS ── */
+.level-dots{display:flex;justify-content:center;gap:6px;padding:8px 0 12px;flex-wrap:wrap}
+.ldot{width:9px;height:9px;border-radius:50%;background:var(--pk3);border:2px solid var(--pk2);transition:all .3s}
+.ldot.done{background:linear-gradient(135deg,var(--pk),var(--pu));border-color:transparent}
+.ldot.cur{background:var(--ye);border-color:var(--ye);transform:scale(1.4);box-shadow:0 0 0 4px rgba(255,204,68,.25)}
+
+/* ── RESULT SCREEN ── */
+.result-screen{
+  display:none;padding:0 14px;
+  animation:fadeIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.result-card{
+  background:var(--card);border-radius:28px;
+  padding:28px 20px 24px;text-align:center;
+  box-shadow:var(--shad);border:1.5px solid var(--pk3);
+  position:relative;overflow:hidden;margin-top:14px;
+}
+.result-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--pk),var(--ye),var(--pu),var(--gr));
+}
+.result-trophy{font-size:68px;display:block;margin-bottom:6px;animation:trophyIn .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes trophyIn{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+.result-title{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(20px,5.5vw,26px);font-weight:900;
+  background:linear-gradient(135deg,var(--pk),var(--pu));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:4px;
+}
+.result-stars{font-size:26px;letter-spacing:5px;margin-bottom:8px;display:block}
+.result-numbers{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0;
+}
+.rn-item{background:var(--pk4);border-radius:14px;padding:12px 8px;border:1.5px solid var(--pk3)}
+.rn-val{font-size:24px;font-weight:900;display:block;line-height:1}
+.rn-lbl{font-size:10px;font-weight:700;color:var(--txt2);display:block;margin-top:2px}
+.rn-item.ok .rn-val{color:#10B981}
+.rn-item.bad .rn-val{color:var(--rd)}
+.rn-item.pct .rn-val{color:var(--pu)}
+.result-msg{
+  background:linear-gradient(135deg,var(--pu3),var(--pk3));
+  border-radius:14px;padding:12px 16px;
+  font-size:14px;font-weight:700;color:var(--txt);
+  margin:0 0 16px;line-height:1.5;
+}
+.result-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--ye),#FF9500);
+  color:#fff;border-radius:50px;padding:6px 16px;
+  font-size:13px;font-weight:900;
+  box-shadow:0 4px 14px rgba(255,150,0,.35);
+  margin-bottom:16px;
+}
+.result-btns{display:flex;gap:10px}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--pk3);
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 0 max(8px, env(safe-area-inset-bottom));
+  box-shadow:0 -6px 24px rgba(185,80,160,.12);
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;padding:4px 16px;border-radius:14px;
+  transition:all .2s;color:var(--txt2);
+  font-size:10px;font-weight:700;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item .nav-icon{font-size:22px;display:block}
+.nav-item.active{color:var(--pk)}
+.nav-item:active{transform:scale(.92)}
+
+/* ── MEDALS PAGE ── */
+.medals-screen{display:none;padding:0 14px;animation:fadeIn .35s ease both}
+.page-title{
+  font-family:'Baloo 2',cursive;
+  font-size:20px;font-weight:800;color:var(--txt);
+  padding:16px 0 10px;display:flex;align-items:center;gap:8px;
+}
+.medal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.medal-card{
+  background:var(--card);border-radius:20px;padding:18px 14px;
+  text-align:center;border:1.5px solid var(--pk3);
+  box-shadow:0 4px 16px rgba(185,80,160,.09);
+  transition:transform .2s;
+}
+.medal-card:active{transform:scale(.97)}
+.medal-card .mc-icon{font-size:40px;display:block;margin-bottom:6px}
+.medal-card .mc-name{font-size:13px;font-weight:800;color:var(--txt);margin-bottom:3px}
+.medal-card .mc-desc{font-size:11px;color:var(--txt2);font-weight:600;line-height:1.4}
+.medal-card .mc-status{
+  display:inline-block;margin-top:8px;
+  font-size:11px;font-weight:800;
+  padding:3px 10px;border-radius:50px;
+}
+.medal-card.earned .mc-status{background:var(--ye3);color:#7A4F00}
+.medal-card.locked{opacity:.55}
+.medal-card.locked .mc-status{background:var(--pk3);color:var(--txt2)}
+
+/* ── HISTORY PAGE ── */
+.history-screen{display:none;padding:0 14px;animation:fadeIn .35s ease both}
+.hist-empty{text-align:center;padding:40px 20px;color:var(--txt2);font-size:14px;font-weight:600}
+.hist-item{
+  background:var(--card);border-radius:16px;padding:13px 15px;
+  margin-bottom:9px;border:1.5px solid var(--pk3);
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 3px 12px rgba(185,80,160,.07);
+}
+.hi-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.hi-dot.ok{background:var(--gr)}
+.hi-dot.bad{background:var(--rd)}
+.hi-info{flex:1}
+.hi-title{font-size:13px;font-weight:800;color:var(--txt)}
+.hi-sub{font-size:11px;color:var(--txt2);font-weight:600;margin-top:1px}
+.hi-score{font-size:16px;font-weight:900;color:var(--pu)}
+
+/* ── CONFETTI ── */
+.confetti-piece{
+  position:fixed;z-index:9998;pointer-events:none;
+  border-radius:3px;animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{opacity:1;transform:translateY(-10px) rotate(0)}
+  100%{opacity:0;transform:translateY(110vh) rotate(720deg)}
+}
+
+/* ── MOBILE SAFE ── */
+@media(max-width:360px){
+  .topic-grid{gap:8px}
+  .choices .choice{padding:12px 13px}
+  .stats-row .sc-val{font-size:20px}
+}
+@media(min-width:481px){
+  .container{border-left:1px solid var(--pk3);border-right:1px solid var(--pk3)}
+  .bottom-nav{max-width:480px;left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-stars" id="bgStars"></div>
+<div id="petals"></div>
+
+<div class="container" id="app">
+
+  <!-- ══════════ HOME PAGE ══════════ -->
+  <div id="home-screen">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="school-badge">🏫 4A2 – Yết Kiêu</div>
+        <div class="session-score">⭐ <span id="hero-xp">0</span> XP</div>
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar-emoji">👸</div>
+        <div class="avatar-ring"></div>
+        <div class="level-crown" id="level-crown">Lv.1</div>
+      </div>
+      <div class="hero-name">Công chúa Hà Linh ✨</div>
+      <div class="hero-sub">Học giỏi · Xinh đẹp · Toán thần kỳ</div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-fill" id="xp-bar" style="width:0%"></div>
+      </div>
+      <div class="xp-label" id="xp-label">0 / 100 XP lên cấp tiếp</div>
+    </div>
+
+    <div class="greeting-card">
+      <span class="g-icon" id="g-icon">🌸</span>
+      <div class="g-text" id="g-text">Chào buổi sáng <span>Hà Linh</span>! Hôm nay em ôn bài chưa? Học vui nào! 🎀</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card ok">
+        <span class="sc-icon">💚</span>
+        <span class="sc-val" id="s-correct">0</span>
+        <span class="sc-lbl">Đúng</span>
+      </div>
+      <div class="stat-card bad">
+        <span class="sc-icon">🌸</span>
+        <span class="sc-val" id="s-wrong">0</span>
+        <span class="sc-lbl">Sai</span>
+      </div>
+      <div class="stat-card hi">
+        <span class="sc-icon">🔥</span>
+        <span class="sc-val" id="s-streak-best">0</span>
+        <span class="sc-lbl">Streak</span>
+      </div>
+    </div>
+
+    <div class="best-banner" id="best-banner" style="display:none">
+      🏆 Điểm cao nhất của em: <span id="best-score-txt">0/0</span> — <span id="best-pct-txt">0%</span>
+    </div>
+
+    <div class="sec-head">🌈 Chọn chủ đề ôn luyện</div>
+    <div class="topic-grid">
+      <button class="topic-btn t-all" onclick="startQuiz('all')">
+        <span class="tb-icon">✨</span>
+        <span class="tb-name">Tất cả chủ đề</span>
+        <span class="tb-count">48 câu hỏi</span>
+      </button>
+      <button class="topic-btn t0" onclick="startQuiz('tb_cong')">
+        <span class="tb-icon">🍰</span>
+        <span class="tb-name">Trung bình cộng</span>
+        <span class="tb-count">8 câu</span>
+      </button>
+      <button class="topic-btn t1" onclick="startQuiz('bieu_thuc')">
+        <span class="tb-icon">🔮</span>
+        <span class="tb-name">Biểu thức</span>
+        <span class="tb-count">8 câu</span>
+      </button>
+      <button class="topic-btn t2" onclick="startQuiz('phan_so')">
+        <span class="tb-icon">🦄</span>
+        <span class="tb-name">Phân số</span>
+        <span class="tb-count">12 câu</span>
+      </button>
+      <button class="topic-btn t3" onclick="startQuiz('thoi_gian')">
+        <span class="tb-icon">⏰</span>
+        <span class="tb-name">Thời gian</span>
+        <span class="tb-count">8 câu</span>
+      </button>
+      <button class="topic-btn t4" onclick="startQuiz('tinh_nhanh')">
+        <span class="tb-icon">⚡</span>
+        <span class="tb-name">Tính nhanh</span>
+        <span class="tb-count">8 câu</span>
+      </button>
+      <button class="topic-btn t5" onclick="startQuiz('bai_toan')">
+        <span class="tb-icon">📖</span>
+        <span class="tb-name">Bài toán</span>
+        <span class="tb-count">8 câu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════ QUIZ SCREEN ══════════ -->
+  <div id="quiz-screen" class="quiz-screen">
+    <div class="quiz-topbar">
+      <div class="back-btn" onclick="goHome()">←</div>
+      <div class="quiz-progress-wrap">
+        <div class="qp-label">
+          <span id="q-label">Câu 1 / 8</span>
+          <span id="q-cat-name">Chủ đề</span>
+        </div>
+        <div class="qp-track"><div class="qp-fill" id="qp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="timer-pill" id="timer-pill">⏱ <span id="timer-num">30</span></div>
+    </div>
+
+    <div class="level-dots" id="level-dots"></div>
+
+    <div class="streak-banner" id="streak-banner">
+      🔥 <span id="streak-num">3</span> câu liên tiếp! Xuất sắc Hà Linh ơi!
+    </div>
+
+    <div class="q-card">
+      <div class="q-cat" id="q-cat">✨</div>
+      <div class="q-text" id="q-text">Câu hỏi</div>
+    </div>
+
+    <div class="choices" id="choices"></div>
+
+    <div class="feedback" id="feedback">
+      <span class="fb-em" id="fb-em">🌟</span>
+      <span id="fb-text">Tuyệt vời!</span>
+    </div>
+
+    <div class="hint-box" id="hint-box">
+      <span style="font-size:20px;flex-shrink:0">💡</span>
+      <span id="hint-text"></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-hint" id="btn-hint" onclick="showHint()">💡 Gợi ý</button>
+      <button class="btn btn-primary" id="btn-next" style="display:none" onclick="nextQ()">Câu tiếp 🌸</button>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULT SCREEN ══════════ -->
+  <div id="result-screen" class="result-screen">
+    <div class="result-card" style="margin-top:14px">
+      <span class="result-trophy" id="res-trophy">🏆</span>
+      <div class="result-title" id="res-title">Xuất sắc!</div>
+      <span class="result-stars" id="res-stars">⭐⭐⭐</span>
+      <div class="result-badge" id="res-badge">👑 Công chúa Toán học</div>
+      <div class="result-numbers">
+        <div class="rn-item ok"><span class="rn-val" id="res-correct">0</span><span class="rn-lbl">Đúng</span></div>
+        <div class="rn-item bad"><span class="rn-val" id="res-wrong">0</span><span class="rn-lbl">Sai</span></div>
+        <div class="rn-item pct"><span class="rn-val" id="res-pct">0%</span><span class="rn-lbl">Điểm</span></div>
+      </div>
+      <div class="result-msg" id="res-msg">Thật giỏi!</div>
+      <div class="result-btns">
+        <button class="btn btn-primary" onclick="restartQuiz()" style="flex:1;justify-content:center">🔄 Làm lại</button>
+        <button class="btn" onclick="goHome()" style="flex-shrink:0">🏠 Về nhà</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MEDALS SCREEN ══════════ -->
+  <div id="medals-screen" class="medals-screen">
+    <div class="page-title">🏅 Huy chương của em</div>
+    <div class="medal-grid" id="medal-grid"></div>
+  </div>
+
+  <!-- ══════════ HISTORY SCREEN ══════════ -->
+  <div id="history-screen" class="history-screen">
+    <div class="page-title">📊 Lịch sử ôn luyện</div>
+    <div id="history-list"></div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="showPage('home')">
+    <span class="nav-icon">🏠</span>Trang chủ
+  </div>
+  <div class="nav-item" id="nav-medals" onclick="showPage('medals')">
+    <span class="nav-icon">🏅</span>Huy chương
+  </div>
+  <div class="nav-item" id="nav-history" onclick="showPage('history')">
+    <span class="nav-icon">📊</span>Lịch sử
+  </div>
+</nav>
+
+<script>
+/* ─────────────── DATA ─────────────── */
+const ALL=[
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 18, 24, 30, 36, 42 là:",ch:["28","30","32","34"],a:1},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 12, 20, 28, 36, 44 là:",ch:["24","26","28","30"],a:2},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 21, 31, 41, 51, 61 là:",ch:["37","39","41","43"],a:2},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 15, 23, 31, 39, 47 là:",ch:["27","29","31","33"],a:2},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 20, 30, 40, 50, 60 là:",ch:["36","38","40","42"],a:2},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 11, 22, 33, 44, 55 là:",ch:["29","33","35","31"],a:1},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 5, 10, 15, 20, 25 là:",ch:["13","14","15","16"],a:2},
+  {cat:"tb_cong",q:"🍰 Trung bình cộng của 100, 200, 300, 400, 500 là:",ch:["250","280","300","320"],a:2},
+  {cat:"bieu_thuc",q:"🔮 Giá trị của 45 × 203 – 45 × 103 = ?",ch:["4 000","4 500","5 000","3 500"],a:1},
+  {cat:"bieu_thuc",q:"🔮 Giá trị của 56 × 407 – 56 × 307 = ?",ch:["5 000","5 200","5 600","6 000"],a:2},
+  {cat:"bieu_thuc",q:"🔮 Giá trị của 72 × 902 – 72 × 802 = ?",ch:["6 800","7 000","7 200","7 400"],a:2},
+  {cat:"bieu_thuc",q:"🔮 9 850 + 2 998 ước lượng gần mấy nghìn?",ch:["11 000","12 000","13 000","10 000"],a:2},
+  {cat:"bieu_thuc",q:"🔮 7 460 + 3 215 ước lượng gần mấy nghìn?",ch:["9 000","10 000","11 000","12 000"],a:1},
+  {cat:"bieu_thuc",q:"🔮 Giá trị của 37 × 604 – 37 × 504 = ?",ch:["3 500","3 700","3 900","4 000"],a:1},
+  {cat:"bieu_thuc",q:"🔮 Giá trị của 93 × 705 – 93 × 605 = ?",ch:["8 800","9 000","9 300","9 500"],a:2},
+  {cat:"bieu_thuc",q:"🔮 6 530 + 4 380 ước lượng gần mấy nghìn?",ch:["9 000","10 000","11 000","12 000"],a:2},
+  {cat:"phan_so",q:"🦄 Phép chia 7 ÷ 13 viết dưới dạng phân số là:",ch:["13/7","7/13","1/6","7/6"],a:1},
+  {cat:"phan_so",q:"🦄 Trong 2/4, 3/5, 4/6, 7/11 — phân số tối giản là:",ch:["2/4 và 4/6","3/5 và 7/11","2/4 và 3/5","4/6 và 7/11"],a:1},
+  {cat:"phan_so",q:"🦄 34/15 × 3/17 = ?",ch:["2/5","3/5","4/5","1/5"],a:0},
+  {cat:"phan_so",q:"🦄 3/4 – 5/8 = ?",ch:["1/4","1/8","3/8","1/2"],a:1},
+  {cat:"phan_so",q:"🦄 5/6 ÷ 7/12 = ?",ch:["5/14","10/7","7/10","6/5"],a:1},
+  {cat:"phan_so",q:"🦄 4/7 ÷ 5/9 = ?",ch:["36/35","20/63","35/36","63/20"],a:0},
+  {cat:"phan_so",q:"🦄 27/10 + 4/5 = ?",ch:["31/10","35/10","7/2","Cả b và c"],a:3},
+  {cat:"phan_so",q:"🦄 Phân số nào là tối giản?",ch:["6/9","4/8","5/7","3/6"],a:2},
+  {cat:"phan_so",q:"🦄 5/8 + 3/4 = ?",ch:["8/12","11/8","8/8","11/12"],a:1},
+  {cat:"phan_so",q:"🦄 7/8 – 3/4 = ?",ch:["4/4","1/8","1/4","4/8"],a:1},
+  {cat:"phan_so",q:"🦄 3/5 ÷ 9/10 = ?",ch:["1/3","2/3","3/2","5/3"],a:1},
+  {cat:"phan_so",q:"🦄 4/9 ÷ 8/3 = ?",ch:["1/3","1/6","2/3","3/8"],a:1},
+  {cat:"thoi_gian",q:"⏰ 4 giờ 15 phút = ? phút",ch:["245","255","265","235"],a:1},
+  {cat:"thoi_gian",q:"⏰ 3 giờ 25 phút = ? phút",ch:["195","200","205","210"],a:2},
+  {cat:"thoi_gian",q:"⏰ 2 giờ 45 phút = ? phút",ch:["145","155","165","175"],a:2},
+  {cat:"thoi_gian",q:"⏰ 1 giờ 50 phút = ? phút",ch:["100","105","110","115"],a:2},
+  {cat:"thoi_gian",q:"⏰ 5 giờ 10 phút = ? phút",ch:["300","305","310","315"],a:2},
+  {cat:"thoi_gian",q:"⏰ 6 giờ 30 phút = ? phút",ch:["370","380","390","400"],a:2},
+  {cat:"thoi_gian",q:"⏰ 8 giờ 20 phút = ? phút",ch:["480","490","500","510"],a:2},
+  {cat:"thoi_gian",q:"⏰ 9 giờ 15 phút = ? phút",ch:["545","550","555","560"],a:2},
+  {cat:"tinh_nhanh",q:"⚡ 458 × 16 + 542 × 16 = ?",ch:["15 000","16 000","17 000","18 000"],a:1},
+  {cat:"tinh_nhanh",q:"⚡ 325 × 22 + 675 × 22 = ?",ch:["20 000","21 000","22 000","23 000"],a:2},
+  {cat:"tinh_nhanh",q:"⚡ 247 × 18 + 753 × 18 = ?",ch:["16 000","17 000","18 000","19 000"],a:2},
+  {cat:"tinh_nhanh",q:"⚡ 13/5 × 8/9 × 5/13 × 9/4 = ?",ch:["1","2","3","4"],a:1},
+  {cat:"tinh_nhanh",q:"⚡ 5/8 × 11/3 × 8/5 × 3/11 = ?",ch:["1","2","3/2","1/2"],a:0},
+  {cat:"tinh_nhanh",q:"⚡ 389 × 25 + 611 × 25 = ?",ch:["23 000","24 000","25 000","26 000"],a:2},
+  {cat:"tinh_nhanh",q:"⚡ 734 × 19 + 266 × 19 = ?",ch:["18 000","19 000","20 000","21 000"],a:1},
+  {cat:"tinh_nhanh",q:"⚡ 7/4 × 9/11 × 4/7 × 11/3 = ?",ch:["1","2","3","4"],a:2},
+  {cat:"bai_toan",q:"📖 5 chiếc quạt hết 750 000 đồng. Hỏi 8 chiếc thì hết bao nhiêu?",ch:["1 000 000 đ","1 100 000 đ","1 200 000 đ","1 300 000 đ"],a:2},
+  {cat:"bai_toan",q:"📖 Vườn có 240 cây cam, đã hái 3/4. Còn lại bao nhiêu cây?",ch:["40 cây","50 cây","60 cây","70 cây"],a:2},
+  {cat:"bai_toan",q:"📖 3 máy khoan hết 690 000 đồng. Mua 7 máy thì hết bao nhiêu?",ch:["1 500 000 đ","1 600 000 đ","1 610 000 đ","1 700 000 đ"],a:2},
+  {cat:"bai_toan",q:"📖 Cứ 96 que diêm xếp được 12 con cá. 56 que diêm xếp được mấy con?",ch:["5 con","6 con","7 con","8 con"],a:2},
+  {cat:"bai_toan",q:"📖 1 950 kg lúa trong 15 bồ. Hỏi 5 bồ chứa bao nhiêu kg?",ch:["550 kg","600 kg","650 kg","700 kg"],a:2},
+  {cat:"bai_toan",q:"📖 Lớp có 300 cây bắp cải, đã thu hoạch 5/6. Còn lại bao nhiêu cây?",ch:["40 cây","50 cây","60 cây","70 cây"],a:1},
+  {cat:"bai_toan",q:"📖 4 chiếc mũi khoan hết 104 000 đồng. Mua 6 chiếc thì hết bao nhiêu?",ch:["145 000 đ","150 000 đ","155 000 đ","156 000 đ"],a:3},
+  {cat:"bai_toan",q:"📖 Cứ 80 que diêm xếp được 10 con chim. 64 que diêm xếp được mấy con?",ch:["6 con","7 con","8 con","9 con"],a:2},
+];
+
+const HINTS={
+  tb_cong:"Tính tổng tất cả các số rồi chia cho số lượng số hạng nhé Hà Linh!",
+  bieu_thuc:"Áp dụng: a × b – a × c = a × (b – c). Nhóm a ra ngoài nào!",
+  phan_so:"Phân số tối giản: tử và mẫu không có ước chung nào > 1. Thử chia cho 2, 3, 5 xem sao!",
+  thoi_gian:"1 giờ = 60 phút. Lấy số giờ × 60 rồi cộng số phút lẻ là xong!",
+  tinh_nhanh:"Tìm các cặp phân số nhân nhau bằng 1 rồi nhóm chúng lại trước nhé!",
+  bai_toan:"Bước 1: tìm giá trị 1 đơn vị. Bước 2: nhân lên số đơn vị cần hỏi!",
+};
+const CAT_NAMES={tb_cong:"Trung bình cộng",bieu_thuc:"Biểu thức",phan_so:"Phân số",thoi_gian:"Thời gian",tinh_nhanh:"Tính nhanh",bai_toan:"Bài toán"};
+const LETTERS=["A","B","C","D"];
+
+/* ─────────────── STATE ─────────────── */
+let correct=0,wrong=0,totalDone=0,streak=0,bestStreak=0;
+let xp=0,level=1;
+let filtered=[],idx=0,answered=false,currentCat="all";
+let sAns=0,timerInterval=null,timeLeft=30;
+let history=JSON.parse(localStorage.getItem('hl_history')||'[]');
+let bestRecord=JSON.parse(localStorage.getItem('hl_best')||'null');
+let totalXP=parseInt(localStorage.getItem('hl_xp')||'0');
+
+const MEDALS=[
+  {id:"first",icon:"🥇",name:"Trả lời đúng đầu tiên",desc:"Đúng câu đầu tiên",check:()=>correct>=1},
+  {id:"streak3",icon:"🔥",name:"Hot streak 3",desc:"Đúng 3 câu liên tiếp",check:()=>bestStreak>=3},
+  {id:"streak5",icon:"⚡",name:"Siêu sao 5",desc:"Đúng 5 câu liên tiếp",check:()=>bestStreak>=5},
+  {id:"perfect",icon:"💎",name:"Hoàn hảo!",desc:"Đạt 100% một lượt",check:()=>false},
+  {id:"q10",icon:"📚",name:"Chăm chỉ",desc:"Làm 10 câu hỏi",check:()=>totalDone>=10},
+  {id:"q30",icon:"🌟",name:"Siêu chăm chỉ",desc:"Làm 30 câu hỏi",check:()=>totalDone>=30},
+  {id:"xp100",icon:"👑",name:"100 XP",desc:"Tích lũy 100 XP",check:()=>totalXP>=100},
+  {id:"xp500",icon:"🏆",name:"500 XP",desc:"Tích lũy 500 XP",check:()=>totalXP>=500},
+];
+let earnedMedals=JSON.parse(localStorage.getItem('hl_medals')||'[]');
+
+/* ─────────────── HELPERS ─────────────── */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function saveData(){
+  localStorage.setItem('hl_history',JSON.stringify(history.slice(-20)));
+  localStorage.setItem('hl_best',JSON.stringify(bestRecord));
+  localStorage.setItem('hl_xp',totalXP.toString());
+  localStorage.setItem('hl_medals',JSON.stringify(earnedMedals));
+}
+
+function addXP(n){
+  xp+=n; totalXP+=n;
+  const needed=level*100;
+  if(xp>=needed){xp-=needed;level++;showLevelUp();}
+  updateHeroXP();
+  saveData();
+}
+
+function updateHeroXP(){
+  const needed=level*100;
+  document.getElementById('hero-xp').textContent=totalXP;
+  document.getElementById('xp-bar').style.width=Math.min(100,Math.round(xp/needed*100))+'%';
+  document.getElementById('xp-label').textContent=xp+' / '+needed+' XP lên cấp tiếp';
+  document.getElementById('level-crown').textContent='Lv.'+level;
+  const avatars=['👸','🧚‍♀️','🌟','👑','🧙‍♀️','🦋'];
+  document.getElementById('avatar-emoji').textContent=avatars[Math.min(level-1,avatars.length-1)];
+}
+
+/* ─────────────── BACKGROUND FX ─────────────── */
+function initBg(){
+  const c=document.getElementById('bgStars');
+  const cols=['#FFB3CC','#D4AAFF','#6EE7B7','#FCD34D','#DBEAFE'];
+  for(let i=0;i<28;i++){
+    const d=document.createElement('div');d.className='star';
+    const s=4+Math.random()*10;
+    d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(d);
+  }
+  const p=document.getElementById('petals');
+  const emojis=['🌸','🌺','✿','❀','🌼','💮'];
+  for(let i=0;i<10;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:${Math.random()*10}s;`;
+    p.appendChild(el);
+  }
+}
+
+function spawnSparkle(x,y){
+  const emojis=['✨','🌸','⭐','💫','🌟','💖'];
+  const el=document.createElement('div');el.className='sparkle';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=`left:${x-15}px;top:${y-15}px;`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),750);
+}
+
+document.addEventListener('click',e=>spawnSparkle(e.clientX,e.clientY));
+
+function launchConfetti(){
+  const colors=['#FF6B9D','#C084FC','#FCD34D','#6EE7B7','#74B9FF','#FF6B6B'];
+  for(let i=0;i<50;i++){
+    const el=document.createElement('div');el.className='confetti-piece';
+    const s=6+Math.random()*8;
+    el.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3500);
+  }
+}
+
+/* ─────────────── GREETING ─────────────── */
+function setGreeting(){
+  const h=new Date().getHours();
+  let icon,txt;
+  if(h<6){icon='🌙';txt='Khuya rồi <span>Hà Linh</span> ơi! Ngủ ngon nhé! 🌸';}
+  else if(h<12){icon='🌤️';txt='Chào buổi sáng <span>Hà Linh</span>! Hôm nay học vui nào! ☀️';}
+  else if(h<14){icon='😋';txt='Buổi trưa rồi! <span>Hà Linh</span> ăn cơm chưa? Ôn bài tí nhé! 🍱';}
+  else if(h<18){icon='🌸';txt='Buổi chiều vui! Cùng ôn Toán nào <span>Hà Linh</span>! 💖';}
+  else{icon='🌙';txt='Buổi tối bình yên! <span>Hà Linh</span> ôn bài trước khi ngủ nhé! 🌟';}
+  document.getElementById('g-icon').textContent=icon;
+  document.getElementById('g-text').innerHTML=txt;
+}
+
+/* ─────────────── NAVIGATION ─────────────── */
+function showPage(page){
+  ['home','quiz','result','medals','history'].forEach(p=>{
+    const el=document.getElementById(p+'-screen');
+    if(el) el.style.display='none';
+  });
+  ['nav-home','nav-medals','nav-history'].forEach(n=>{
+    document.getElementById(n)?.classList.remove('active');
+  });
+  if(page==='home'){
+    document.getElementById('home-screen').style.display='block';
+    document.getElementById('nav-home').classList.add('active');
+    updateHomeStats();
+  } else if(page==='medals'){
+    document.getElementById('medals-screen').style.display='block';
+    document.getElementById('nav-medals').classList.add('active');
+    renderMedals();
+  } else if(page==='history'){
+    document.getElementById('history-screen').style.display='block';
+    document.getElementById('nav-history').classList.add('active');
+    renderHistory();
+  }
+}
+
+function goHome(){
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  showPage('home');
+}
+
+function updateHomeStats(){
+  document.getElementById('s-correct').textContent=correct;
+  document.getElementById('s-wrong').textContent=wrong;
+  document.getElementById('s-streak-best').textContent=bestStreak;
+  updateHeroXP();
+  if(bestRecord){
+    document.getElementById('best-banner').style.display='flex';
+    document.getElementById('best-score-txt').textContent=bestRecord.correct+'/'+bestRecord.total;
+    document.getElementById('best-pct-txt').textContent=bestRecord.pct+'%';
+  }
+}
+
+/* ─────────────── QUIZ LOGIC ─────────────── */
+function startQuiz(cat){
+  currentCat=cat;
+  filtered=cat==='all'?shuffle([...ALL]):shuffle(ALL.filter(q=>q.cat===cat));
+  idx=0;answered=false;
+  ['home-screen','result-screen'].forEach(s=>document.getElementById(s).style.display='none');
+  document.getElementById('quiz-screen').style.display='block';
+  document.getElementById('nav-home').classList.remove('active');
+  renderQ();
+}
+
+function renderQ(){
+  if(idx>=filtered.length){showResult();return;}
+  const q=filtered[idx];
+  answered=false;
+  const pct=Math.round(idx/filtered.length*100);
+  document.getElementById('qp-fill').style.width=pct+'%';
+  document.getElementById('q-label').textContent=`Câu ${idx+1} / ${filtered.length}`;
+  document.getElementById('q-cat-name').textContent=CAT_NAMES[q.cat]||q.cat;
+  document.getElementById('q-cat').textContent=CAT_NAMES[q.cat]||q.cat;
+  document.getElementById('q-text').innerHTML=q.q;
+
+  const sc=shuffle(q.ch.map((c,i)=>({text:c,orig:i})));
+  sAns=sc.findIndex(s=>s.orig===q.a);
+  const choicesEl=document.getElementById('choices');
+  choicesEl.innerHTML=sc.map((c,i)=>`
+    <button class="choice" data-i="${i}" onclick="pick(${i})">
+      <span class="choice-letter">${LETTERS[i]}</span>${c.text}
+    </button>`).join('');
+
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('hint-box').className='hint-box';
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('btn-hint').disabled=false;
+  document.getElementById('streak-banner').className='streak-banner';
+
+  buildDots();
+  resetTimer();
+}
+
+function buildDots(){
+  const d=document.getElementById('level-dots');
+  const n=Math.min(filtered.length,15);
+  d.innerHTML=[...Array(n)].map((_,i)=>`<div class="ldot${i<idx?' done':i===idx?' cur':''}"></div>`).join('');
+}
+
+function resetTimer(){
+  if(timerInterval)clearInterval(timerInterval);
+  timeLeft=30;
+  updateTimer();
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=0){clearInterval(timerInterval);timerInterval=null;timeUp();}
+  },1000);
+}
+
+function updateTimer(){
+  document.getElementById('timer-num').textContent=timeLeft;
+  const pill=document.getElementById('timer-pill');
+  pill.className='timer-pill'+(timeLeft<=10?' urgent':'');
+}
+
+function timeUp(){
+  if(answered)return;
+  answered=true;
+  wrong++;streak=0;totalDone++;
+  document.getElementById('s-wrong').textContent=wrong;
+  document.getElementById('s-correct').textContent=correct;
+  document.querySelectorAll('.choice').forEach((btn,i)=>{
+    if(i===sAns)btn.classList.add('reveal');
+    btn.disabled=true;
+  });
+  document.getElementById('fb-em').textContent='⏰';
+  document.getElementById('fb-text').textContent='Hết giờ rồi! Đáp án đúng đã được highlight xanh nhé Hà Linh!';
+  document.getElementById('feedback').className='feedback show bad';
+  document.getElementById('btn-next').style.display='';
+  document.getElementById('btn-hint').disabled=true;
+}
+
+function pick(i){
+  if(answered)return;
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  answered=true;
+  const isRight=(i===sAns);
+  if(isRight){
+    correct++;streak++;totalDone++;
+    if(streak>bestStreak)bestStreak=streak;
+    addXP(streak>=5?15:streak>=3?12:10);
+    if(streak>=3){
+      document.getElementById('streak-num').textContent=streak;
+      document.getElementById('streak-banner').className='streak-banner show';
+    }
+    launchMini();
+    checkMedals();
+  } else {
+    wrong++;streak=0;totalDone++;
+    addXP(0);
+  }
+  document.getElementById('s-correct').textContent=correct;
+  document.getElementById('s-wrong').textContent=wrong;
+  document.getElementById('s-streak-best').textContent=bestStreak;
+
+  document.querySelectorAll('.choice').forEach((btn,j)=>{
+    if(j===sAns)btn.classList.add('reveal');
+    else if(j===i&&!isRight)btn.classList.add('wrong');
+    btn.disabled=true;
+  });
+
+  const msgs_ok=["🎉 Đúng rồi! Hà Linh giỏi quá!","✨ Xuất sắc! Tiếp tục nhé!","🌟 Tuyệt vời! Em học rất giỏi!","🥰 Chính xác! Xinh giỏi ghê Hà Linh ơi!","💖 Đúng rồi! Em thật thông minh!","🎊 Hoàn hảo! Công chúa Toán học!"];
+  const msgs_bad=["💪 Chưa đúng! Xem lại nhé Hà Linh!","🌸 Không sao! Ôn lại rồi làm lại nào!","😊 Cố lên! Lần sau em sẽ làm được!"];
+  const q=filtered[idx];
+  document.getElementById('fb-em').textContent=isRight?'🌟':'💙';
+  document.getElementById('fb-text').textContent=isRight?msgs_ok[Math.floor(Math.random()*msgs_ok.length)]:msgs_bad[Math.floor(Math.random()*msgs_bad.length)];
+  document.getElementById('feedback').className='feedback show '+(isRight?'ok':'bad');
+  document.getElementById('btn-next').style.display='';
+  document.getElementById('btn-hint').disabled=true;
+}
+
+function launchMini(){
+  const emojis=['🌟','✨','💖','🌸','⭐','💫'];
+  for(let k=0;k<5;k++){
+    const el=document.createElement('div');el.className='sparkle';
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.cssText=`left:${20+Math.random()*60}%;top:${30+Math.random()*40}%;font-size:${18+Math.random()*12}px`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),750);
+  }
+}
+
+function showHint(){
+  const q=filtered[idx];
+  document.getElementById('hint-text').textContent=HINTS[q.cat]||'Đọc kỹ đề rồi suy nghĩ từng bước nhé!';
+  document.getElementById('hint-box').className='hint-box show';
+  document.getElementById('btn-hint').disabled=true;
+}
+
+function nextQ(){idx++;answered=false;renderQ();}
+
+/* ─────────────── RESULT ─────────────── */
+function showResult(){
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  document.getElementById('quiz-screen').style.display='none';
+  document.getElementById('result-screen').style.display='block';
+  const tot=filtered.length;
+  const pct=Math.round(correct/tot*100);
+  document.getElementById('res-correct').textContent=correct;
+  document.getElementById('res-wrong').textContent=tot-correct;
+  document.getElementById('res-pct').textContent=pct+'%';
+
+  let trophy,title,msg,stars,badge;
+  if(pct===100){trophy='💎';title='Hoàn hảo tuyệt đối!';stars='⭐⭐⭐⭐⭐';msg='Hà Linh đạt 100%! Em thật sự là Công chúa Toán học! Tuyệt vời nhất lớp 4A2! 🏆';badge='💎 Hoàn hảo!';launchConfetti();earnedMedals.push('perfect');}
+  else if(pct>=90){trophy='🏆';title='Xuất sắc Hà Linh!';stars='⭐⭐⭐⭐';msg='Gần như hoàn hảo rồi! Cố thêm 1 chút để đạt 100% nhé! 🌟';badge='👑 Công chúa Toán học';launchConfetti();}
+  else if(pct>=70){trophy='🥇';title='Giỏi lắm!';stars='⭐⭐⭐';msg='Em học tốt lắm! Ôn thêm vài câu nữa để điểm cao hơn nhé Hà Linh! 💪';badge='🌟 Học sinh giỏi';}
+  else if(pct>=50){trophy='🎀';title='Đang tiến bộ!';stars='⭐⭐';msg='Em cần ôn luyện thêm nhé! Mỗi ngày một chút là giỏi thôi! 📚';badge='📚 Chăm chỉ ôn bài';}
+  else{trophy='🌈';title='Hãy cố lên!';stars='⭐';msg='Đừng nản lòng Hà Linh ơi! Thử lại và em sẽ tiến bộ ngay! 🤗';badge='💪 Không bỏ cuộc';}
+
+  document.getElementById('res-trophy').textContent=trophy;
+  document.getElementById('res-title').textContent=title;
+  document.getElementById('res-stars').textContent=stars;
+  document.getElementById('res-msg').textContent=msg;
+  document.getElementById('res-badge').textContent=badge;
+
+  if(!bestRecord||pct>bestRecord.pct){
+    bestRecord={correct,total:tot,pct};saveData();
+  }
+  const rec={date:new Date().toLocaleString('vi-VN'),cat:CAT_NAMES[currentCat]||'Tất cả',correct,total:tot,pct};
+  history.unshift(rec);saveData();
+  checkMedals();
+}
+
+function restartQuiz(){
+  correct=0;wrong=0;
+  document.getElementById('result-screen').style.display='none';
+  startQuiz(currentCat);
+}
+
+/* ─────────────── MEDALS ─────────────── */
+function checkMedals(){
+  MEDALS.forEach(m=>{
+    if(!earnedMedals.includes(m.id)&&m.check()){
+      earnedMedals.push(m.id);saveData();
+      showMedalToast(m);
+    }
+  });
+}
+
+function showMedalToast(m){
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;top:70px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:2px solid #FCD34D;border-radius:16px;padding:12px 20px;font-size:14px;font-weight:800;color:#7A4F00;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.15);text-align:center;animation:popUp .4s cubic-bezier(.34,1.56,.64,1)';
+  el.innerHTML=`🏅 Huy chương mới!<br><span style="font-size:24px">${m.icon}</span> ${m.name}`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),3000);
+}
+
+function renderMedals(){
+  const g=document.getElementById('medal-grid');
+  g.innerHTML=MEDALS.map(m=>{
+    const earned=earnedMedals.includes(m.id);
+    return`<div class="medal-card ${earned?'earned':'locked'}">
+      <span class="mc-icon">${m.icon}</span>
+      <div class="mc-name">${m.name}</div>
+      <div class="mc-desc">${m.desc}</div>
+      <span class="mc-status">${earned?'✓ Đã đạt':'🔒 Chưa đạt'}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ─────────────── HISTORY ─────────────── */
+function renderHistory(){
+  const el=document.getElementById('history-list');
+  if(!history.length){el.innerHTML='<div class="hist-empty">Chưa có lịch sử ôn luyện nào.<br>Bắt đầu làm bài thôi Hà Linh! 🌸</div>';return;}
+  el.innerHTML=history.map(r=>`
+    <div class="hist-item">
+      <div class="hi-dot ${r.pct>=70?'ok':'bad'}"></div>
+      <div class="hi-info">
+        <div class="hi-title">${r.cat}</div>
+        <div class="hi-sub">${r.date}</div>
+      </div>
+      <div class="hi-score">${r.correct}/${r.total} · ${r.pct}%</div>
+    </div>`).join('');
+}
+
+/* ─────────────── LEVEL UP ─────────────── */
+function showLevelUp(){
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(255,182,208,.35);backdrop-filter:blur(8px)';
+  el.innerHTML=`<div style="background:white;border-radius:28px;padding:32px 28px;text-align:center;box-shadow:0 12px 48px rgba(185,80,160,.3);border:2px solid #FFB3CC;animation:trophyIn .6s cubic-bezier(.34,1.56,.64,1)">
+    <div style="font-size:60px;margin-bottom:8px">🎊</div>
+    <div style="font-family:'Baloo 2',cursive;font-size:24px;font-weight:900;background:linear-gradient(135deg,#FF6B9D,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Lên cấp!</div>
+    <div style="font-size:40px;font-weight:900;color:#3D0030;margin:6px 0">Lv. ${level}</div>
+    <div style="font-size:14px;font-weight:700;color:#9B4D8A;margin-bottom:16px">Hà Linh lên cấp rồi! Tuyệt vời! 🌟</div>
+    <button onclick="this.parentElement.parentElement.remove()" style="background:linear-gradient(135deg,#FF6B9D,#C084FC);color:white;border:none;border-radius:50px;padding:12px 28px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 18px rgba(185,80,160,.4)">🎉 Yay!</button>
+  </div>`;
+  document.body.appendChild(el);
+  launchConfetti();
+  setTimeout(()=>el.remove(),5000);
+}
+
+/* ─────────────── INIT ─────────────── */
+initBg();setGreeting();updateHomeStats();
+</script>
+</body>
+</html>
